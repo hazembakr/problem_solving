@@ -4,7 +4,8 @@
 //You can use only core Java and in-memory data structures.
 //Assume single-instance, no persistence needed.
 
-import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.*;
 import java.util.Random;
 
 class UrlShortener {
@@ -12,8 +13,8 @@ class UrlShortener {
   private static final int CODE_LENGTH = 6;
   private static final String ALPHABET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
  
-  private HashMap<String, String> longToShortMap = new HashMap<>();
-  private HashMap<String, String> shortToLongMap = new HashMap<>();
+  private Map<String, String> longToShortMap = new ConcurrentHashMap<>();
+  private Map<String, String> shortToLongMap = new ConcurrentHashMap<>();
   private Random random = new Random();
 
   String shorten(String longUrl) {
