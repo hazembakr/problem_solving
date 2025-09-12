@@ -1,3 +1,4 @@
+package shorten_url;
 // Hazem Bakr
 //Problem: In-Memory URL Shortener
 //Implement a basic in-memory URL shortener
